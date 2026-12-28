@@ -110,7 +110,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   postgresqlTestSetupPost = ''
     echo "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" | PGUSER=postgres psql test_db
-    export DATABASE_TEST_URL=postgresql://$PGUSER/$PGDATABASE?host=$PGHOST
+    export DATABASE_TEST_URL=postgresql+psycopg2://$PGUSER/$PGDATABASE?host=$PGHOST
   '';
 
   doCheck = !stdenv.hostPlatform.isDarwin; # tests are a bit flaky on darwin
