@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
   # There aren't any checks shipped.
   doCheck = false;
 
+  passthru.updateScript = ./update.sh;
   meta = {
     description = "Shell tool for executing jobs in parallel";
     longDescription = ''
